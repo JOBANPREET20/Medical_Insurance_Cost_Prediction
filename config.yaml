@@ -1,0 +1,110 @@
+# Experiment configuration for Medical Insurance Cost Prediction.
+# Edit and re-run `make train` to reproduce or extend the study.
+title: Medical Insurance Cost Prediction
+repo: Medical_Insurance_Cost_Prediction
+icon: 💰
+tagline: Estimate yearly medical insurance charges from age, BMI, smoking habits and region.
+theme:
+  primary: '#6c5ce7'
+  secondary: '#a29bfe'
+  menu_icon: cash-coin
+task: regression
+seed: 42
+data:
+  path: dataset/insurance.csv
+  name: Medical Cost Personal Dataset (Machine Learning with R)
+  url: https://github.com/stedy/Machine-Learning-with-R-datasets
+  domain: health-insurance pricing
+  population: simulated U.S. beneficiaries (based on U.S. Census demographics)
+target:
+  name: charges
+  label: Estimated Annual Insurance Cost
+imbalanced: false
+models:
+- dummy
+- ridge
+- random_forest
+- xgboost
+- lightgbm
+- catboost
+- stacking
+tuning:
+  n_trials: 30
+  cv_folds: 3
+  timeout_per_model: 900
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 3
+  primary_metric: rmse
+  report_metrics:
+  - rmse
+  - mae
+  - mape
+  - r2
+  n_bootstrap: 1000
+explain:
+  n_background: 50
+  n_explain: 150
+fast:
+  models:
+  - dummy
+  - ridge
+  - lightgbm
+  n_trials: 2
+  max_rows: 600
+features:
+- name: age
+  label: Age
+  min: 18
+  max: 64
+  value: 39
+  step: 1
+  dtype: numeric
+  widget: number
+- name: sex
+  label: Sex
+  options:
+  - female
+  - male
+  index: 1
+  dtype: categorical
+  widget: select
+- name: bmi
+  label: Body Mass Index (BMI)
+  min: 15.9
+  max: 53.2
+  value: 30.4
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: children
+  label: Number of Children
+  min: 0
+  max: 5
+  value: 1
+  step: 1
+  dtype: numeric
+  widget: number
+- name: smoker
+  label: Smoker
+  options:
+  - 'yes'
+  - 'no'
+  index: 1
+  dtype: categorical
+  widget: select
+- name: region
+  label: Region (U.S.)
+  options:
+  - southwest
+  - southeast
+  - northwest
+  - northeast
+  index: 1
+  dtype: categorical
+  widget: select
+app:
+  value_prefix: $
+  value_suffix: ' / year'
