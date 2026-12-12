@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the dataset in `references`.
+title: 'Medical Insurance Cost Prediction: a reproducible machine-learning study'
+authors:
+- family-names: Gill
+  given-names: Jobanpreet
+type: software
+license: Apache-2.0
+repository-code: https://github.com/JOBANPREET20/Medical_Insurance_Cost_Prediction
+keywords:
+- machine learning
+- explainable AI
+- SHAP
+- XGBoost
+- LightGBM
+- CatBoost
+- Optuna
+- health-insurance pricing
+references:
+- type: book
+  title: Machine Learning with R
+  year: 2013
+  authors:
+  - name: Lantz, Brett
+  publisher: Packt Publishing

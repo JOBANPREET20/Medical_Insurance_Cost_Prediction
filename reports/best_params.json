@@ -1,0 +1,46 @@
+{
+  "dummy": {},
+  "ridge": {
+    "alpha": 1.1136094858687116
+  },
+  "random_forest": {
+    "n_estimators": 350,
+    "max_depth": 6,
+    "min_samples_leaf": 3,
+    "max_features": 0.5
+  },
+  "xgboost": {
+    "n_estimators": 600,
+    "learning_rate": 0.010417716865625261,
+    "max_depth": 2,
+    "subsample": 0.8923482494842196,
+    "colsample_bytree": 0.8786999408879893,
+    "min_child_weight": 3.9401003616955914,
+    "reg_lambda": 0.10721574447789999
+  },
+  "lightgbm": {
+    "n_estimators": 500,
+    "learning_rate": 0.013175070257509969,
+    "num_leaves": 48,
+    "min_child_samples": 33,
+    "subsample": 0.6030662500415532,
+    "colsample_bytree": 0.8327345192388704,
+    "reg_lambda": 6.6302865740659245,
+    "subsample_freq": 1
+  },
+  "catboost": {
+    "iterations": 300,
+    "learning_rate": 0.027019599269493936,
+    "depth": 3,
+    "l2_leaf_reg": 4.195621670772294
+  },
+  "stacking": {
+    "base_models": [
+      "ridge",
+      "random_forest",
+      "xgboost",
+      "lightgbm",
+      "catboost"
+    ]
+  }
+}
