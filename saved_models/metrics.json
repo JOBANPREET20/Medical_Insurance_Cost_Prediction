@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "R2 Score": 0.8781,
+    "MAE": 2392.47,
+    "RMSE": 4349.65
+  },
+  "feature_importance": {
+    "smoker": 1.39668,
+    "bmi": 0.25177,
+    "age": 0.18597,
+    "children": 0.01775,
+    "region": 0.0047,
+    "sex": -0.00238
+  },
+  "train_size": 1070,
+  "test_size": 268
+}
